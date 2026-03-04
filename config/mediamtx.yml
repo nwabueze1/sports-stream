@@ -1,0 +1,40 @@
+# MediaMTX configuration for Sports Stream
+
+# Logging
+logLevel: info
+logDestinations: [stdout]
+
+# RTMP server (OBS pushes here)
+rtmp: yes
+rtmpAddress: :1935
+
+# HLS server (browser plays from here)
+hls: yes
+hlsAddress: :8888
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+hlsAllowOrigin: '*'
+
+# WebRTC (available for future use)
+webrtc: yes
+webrtcAddress: :8889
+
+# API (backend queries active streams)
+api: yes
+apiAddress: :9997
+
+# RTSP (disabled, not needed)
+rtsp: no
+
+# SRT (disabled, not needed)
+srt: no
+
+# Paths - accept any stream key
+paths:
+  all_others:
+    # Webhook notifications to backend
+    runOnReady: "curl -s -X POST http://localhost:3003/api/media/on-publish -H 'Content-Type: application/json' -d '{\"path\":\"$MTX_PATH\"}' || true"
+    runOnNotReady: "curl -s -X POST http://localhost:3003/api/media/on-unpublish -H 'Content-Type: application/json' -d '{\"path\":\"$MTX_PATH\"}' || true"
