@@ -4,6 +4,8 @@ import { Home } from "@/pages/Home";
 import { Watch } from "@/pages/Watch";
 import { Channels } from "@/pages/Channels";
 import { Dashboard } from "@/pages/Dashboard";
+import { Matches } from "@/pages/Matches";
+import { WatchMatch } from "@/pages/WatchMatch";
 
 export default function App() {
   return (
@@ -12,6 +14,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/watch/:slug" element={<Watch />} />
+          <Route path="/matches" element={<Matches />} />
+          <Route path="/watch/match/:fixtureId" element={<WatchMatch />} />
           <Route path="/channels" element={<Channels />} />
           <Route path="/dashboard" element={<Dashboard />} />
         </Route>

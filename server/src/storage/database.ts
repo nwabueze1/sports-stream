@@ -45,10 +45,40 @@ const SCHEMA = `
   CREATE INDEX IF NOT EXISTS idx_channels_stream_key ON channels(stream_key);
   CREATE INDEX IF NOT EXISTS idx_restreams_channel_id ON restreams(channel_id);
   CREATE INDEX IF NOT EXISTS idx_restreams_status ON restreams(status);
+
+  CREATE TABLE IF NOT EXISTS fixtures (
+    id INTEGER PRIMARY KEY,
+    league_id INTEGER NOT NULL,
+    league_name TEXT NOT NULL,
+    league_logo TEXT,
+    home_team TEXT NOT NULL,
+    home_logo TEXT,
+    home_score INTEGER,
+    away_team TEXT NOT NULL,
+    away_logo TEXT,
+    away_score INTEGER,
+    status TEXT NOT NULL,
+    elapsed INTEGER,
+    match_date TEXT NOT NULL,
+    venue TEXT,
+    stream_url TEXT,
+    stream_referer TEXT,
+    channel_slug TEXT,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_fixtures_date ON fixtures(match_date);
+  CREATE INDEX IF NOT EXISTS idx_fixtures_status ON fixtures(status);
 `;
 
 function runMigrations(database: Database.Database): void {
   database.exec(SCHEMA);
+
+  // Add stream_referer column if missing (added after initial fixtures table)
+  const cols = database.prepare("PRAGMA table_info(fixtures)").all() as { name: string }[];
+  if (cols.length > 0 && !cols.some((c) => c.name === "stream_referer")) {
+    database.exec("ALTER TABLE fixtures ADD COLUMN stream_referer TEXT");
+  }
 }
 
 export function closeDb(): void {

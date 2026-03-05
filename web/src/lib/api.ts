@@ -107,3 +107,50 @@ export function restartRestream(id: number) {
 export function parseM3U(data: { url?: string; content?: string }) {
   return request<{ name: string; url: string }[]>("/restream/parse-m3u", { method: "POST", body: JSON.stringify(data) });
 }
+
+// Fixtures
+export interface Fixture {
+  id: number;
+  league_id: number;
+  league_name: string;
+  league_logo: string | null;
+  home_team: string;
+  home_logo: string | null;
+  home_score: number | null;
+  away_team: string;
+  away_logo: string | null;
+  away_score: number | null;
+  status: string;
+  elapsed: number | null;
+  match_date: string;
+  venue: string | null;
+  stream_url: string | null;
+  stream_referer: string | null;
+  channel_slug: string | null;
+  updated_at: string;
+}
+
+export function getFixtures(date?: string) {
+  const query = date ? `?date=${date}` : "";
+  return request<Fixture[]>(`/fixtures${query}`);
+}
+
+export function getLiveFixtures() {
+  return request<Fixture[]>("/fixtures/live");
+}
+
+export function getFixture(id: number) {
+  return request<Fixture>(`/fixtures/${id}`);
+}
+
+export function setFixtureStream(id: number, data: { stream_url?: string; stream_referer?: string; channel_slug?: string }) {
+  return request<Fixture>(`/fixtures/${id}/stream`, { method: "PUT", body: JSON.stringify(data) });
+}
+
+export function removeFixtureStream(id: number) {
+  return request<Fixture>(`/fixtures/${id}/stream`, { method: "DELETE" });
+}
+
+export function syncFixtures() {
+  return request<{ synced: number; date: string }>("/fixtures/sync", { method: "POST" });
+}

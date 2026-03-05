@@ -1,11 +1,12 @@
 import { Link, useLocation } from "react-router-dom";
-import { Tv, LayoutDashboard, Radio } from "lucide-react";
+import { Tv, LayoutDashboard, Radio, Trophy } from "lucide-react";
 
 export function Header() {
   const location = useLocation();
 
   const links = [
     { to: "/", label: "Live", icon: Radio },
+    { to: "/matches", label: "Matches", icon: Trophy },
     { to: "/channels", label: "Channels", icon: Tv },
     { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   ];

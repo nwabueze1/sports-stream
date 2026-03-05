@@ -6,6 +6,7 @@ import { restreamRouter } from "./routes/restream.js";
 import { authRouter } from "./routes/auth.js";
 import { mediaRouter } from "../media/mediamtx-manager.js";
 import { proxyRouter } from "./routes/proxy.js";
+import { fixturesRouter } from "./routes/fixtures.js";
 
 export function createApp(): express.Express {
   const app = express();
@@ -31,6 +32,7 @@ export function createApp(): express.Express {
   app.use("/api/auth", authRouter);
   app.use("/api/media", mediaRouter);
   app.use("/api/proxy", proxyRouter);
+  app.use("/api/fixtures", fixturesRouter);
 
   // Health check
   app.get("/api/health", (_req, res) => {

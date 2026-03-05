@@ -5,6 +5,7 @@ import * as transcoder from "./media/transcoder.js";
 import * as restreamRepo from "./storage/restream-repository.js";
 import * as channelRepo from "./storage/channel-repository.js";
 import { startLiveSync, stopLiveSync } from "./media/live-sync.js";
+import { startFixtureSync, stopFixtureSync } from "./media/fixture-sync.js";
 
 // Auto-restore restreams that were running before shutdown
 function restoreRestreams(): void {
@@ -27,6 +28,7 @@ function restoreRestreams(): void {
 function shutdown(): void {
   console.log("\nShutting down...");
   stopLiveSync();
+  stopFixtureSync();
   restreamer.stopAll();
   transcoder.stopAll();
   closeDb();
@@ -40,3 +42,4 @@ process.on("SIGTERM", shutdown);
 restoreRestreams();
 startServer();
 startLiveSync();
+startFixtureSync();

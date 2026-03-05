@@ -39,4 +39,8 @@ export const config = {
     rtmpUrl: optional("MEDIAMTX_RTMP_URL", "rtmp://localhost:1935"),
     hlsUrl: optional("MEDIAMTX_HLS_URL", "http://localhost:8888"),
   },
+  football: {
+    apiKey: optional("FOOTBALL_API_KEY", ""),
+    apiHost: optional("FOOTBALL_API_HOST", "v3.football.api-sports.io"),
+  },
 } as const;
